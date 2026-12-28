@@ -1,0 +1,349 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$Introduction$100                                              00000029 GR
+  0 A$Introduction$101                                              0000002A GR
+  0 A$Introduction$102                                              0000002D GR
+  0 A$Introduction$103                                              0000002E GR
+  0 A$Introduction$104                                              00000031 GR
+  0 A$Introduction$105                                              00000033 GR
+  0 A$Introduction$110                                              00000036 GR
+  0 A$Introduction$111                                              00000039 GR
+  0 A$Introduction$112                                              0000003A GR
+  0 A$Introduction$113                                              0000003D GR
+  0 A$Introduction$114                                              0000003E GR
+  0 A$Introduction$115                                              0000003F GR
+  0 A$Introduction$116                                              00000041 GR
+  0 A$Introduction$117                                              00000042 GR
+  0 A$Introduction$121                                              00000044 GR
+  0 A$Introduction$122                                              00000047 GR
+  0 A$Introduction$123                                              00000048 GR
+  0 A$Introduction$124                                              0000004B GR
+  0 A$Introduction$125                                              0000004C GR
+  0 A$Introduction$126                                              0000004F GR
+  0 A$Introduction$127                                              00000051 GR
+  0 A$Introduction$132                                              00000054 GR
+  0 A$Introduction$133                                              00000055 GR
+  0 A$Introduction$134                                              00000057 GR
+  0 A$Introduction$135                                              00000058 GR
+  0 A$Introduction$139                                              0000005A GR
+  0 A$Introduction$140                                              0000005D GR
+  0 A$Introduction$141                                              0000005E GR
+  0 A$Introduction$142                                              00000061 GR
+  0 A$Introduction$143                                              00000062 GR
+  0 A$Introduction$144                                              00000065 GR
+  0 A$Introduction$145                                              00000067 GR
+  0 A$Introduction$150                                              0000006A GR
+  0 A$Introduction$151                                              0000006B GR
+  0 A$Introduction$152                                              0000006D GR
+  0 A$Introduction$153                                              0000006E GR
+  0 A$Introduction$157                                              00000070 GR
+  0 A$Introduction$158                                              00000073 GR
+  0 A$Introduction$159                                              00000074 GR
+  0 A$Introduction$160                                              00000077 GR
+  0 A$Introduction$161                                              00000078 GR
+  0 A$Introduction$162                                              0000007B GR
+  0 A$Introduction$163                                              0000007D GR
+  0 A$Introduction$168                                              00000080 GR
+  0 A$Introduction$169                                              00000081 GR
+  0 A$Introduction$170                                              00000083 GR
+  0 A$Introduction$171                                              00000084 GR
+  0 A$Introduction$175                                              00000086 GR
+  0 A$Introduction$176                                              00000089 GR
+  0 A$Introduction$177                                              0000008A GR
+  0 A$Introduction$178                                              0000008D GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$Introduction$179                                              0000008E GR
+  0 A$Introduction$180                                              00000091 GR
+  0 A$Introduction$181                                              00000093 GR
+  0 A$Introduction$186                                              00000096 GR
+  0 A$Introduction$187                                              00000097 GR
+  0 A$Introduction$188                                              00000099 GR
+  0 A$Introduction$189                                              0000009A GR
+  0 A$Introduction$193                                              0000009C GR
+  0 A$Introduction$194                                              0000009F GR
+  0 A$Introduction$195                                              000000A0 GR
+  0 A$Introduction$196                                              000000A3 GR
+  0 A$Introduction$197                                              000000A4 GR
+  0 A$Introduction$198                                              000000A7 GR
+  0 A$Introduction$199                                              000000A9 GR
+  0 A$Introduction$204                                              000000AC GR
+  0 A$Introduction$205                                              000000AD GR
+  0 A$Introduction$206                                              000000AF GR
+  0 A$Introduction$207                                              000000B0 GR
+  0 A$Introduction$211                                              000000B2 GR
+  0 A$Introduction$212                                              000000B5 GR
+  0 A$Introduction$213                                              000000B6 GR
+  0 A$Introduction$214                                              000000B9 GR
+  0 A$Introduction$215                                              000000BA GR
+  0 A$Introduction$216                                              000000BD GR
+  0 A$Introduction$217                                              000000BF GR
+  0 A$Introduction$222                                              000000C2 GR
+  0 A$Introduction$223                                              000000C3 GR
+  0 A$Introduction$224                                              000000C5 GR
+  0 A$Introduction$225                                              000000C6 GR
+  0 A$Introduction$229                                              000000C8 GR
+  0 A$Introduction$230                                              000000CB GR
+  0 A$Introduction$231                                              000000CC GR
+  0 A$Introduction$232                                              000000CF GR
+  0 A$Introduction$233                                              000000D0 GR
+  0 A$Introduction$234                                              000000D3 GR
+  0 A$Introduction$235                                              000000D5 GR
+  0 A$Introduction$240                                              000000D8 GR
+  0 A$Introduction$241                                              000000D9 GR
+  0 A$Introduction$242                                              000000DB GR
+  0 A$Introduction$243                                              000000DC GR
+  0 A$Introduction$247                                              000000DE GR
+  0 A$Introduction$248                                              000000E1 GR
+  0 A$Introduction$249                                              000000E2 GR
+  0 A$Introduction$250                                              000000E5 GR
+  0 A$Introduction$251                                              000000E6 GR
+  0 A$Introduction$252                                              000000E9 GR
+  0 A$Introduction$253                                              000000EB GR
+  0 A$Introduction$258                                              000000EE GR
+  0 A$Introduction$259                                              000000EF GR
+  0 A$Introduction$260                                              000000F1 GR
+  0 A$Introduction$261                                              000000F3 GR
+  0 A$Introduction$262                                              000000F4 GR
+  0 A$Introduction$263                                              000000F5 GR
+  0 A$Introduction$267                                              000000F7 GR
+  0 A$Introduction$268                                              000000FA GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$Introduction$269                                              000000FB GR
+  0 A$Introduction$270                                              000000FE GR
+  0 A$Introduction$271                                              000000FF GR
+  0 A$Introduction$272                                              00000102 GR
+  0 A$Introduction$273                                              00000104 GR
+  0 A$Introduction$278                                              00000107 GR
+  0 A$Introduction$279                                              00000108 GR
+  0 A$Introduction$280                                              0000010A GR
+  0 A$Introduction$281                                              0000010C GR
+  0 A$Introduction$282                                              0000010D GR
+  0 A$Introduction$283                                              0000010E GR
+  0 A$Introduction$287                                              00000110 GR
+  0 A$Introduction$288                                              00000113 GR
+  0 A$Introduction$289                                              00000114 GR
+  0 A$Introduction$290                                              00000117 GR
+  0 A$Introduction$291                                              00000118 GR
+  0 A$Introduction$292                                              0000011B GR
+  0 A$Introduction$293                                              0000011D GR
+  0 A$Introduction$298                                              0000011F GR
+  0 A$Introduction$299                                              00000120 GR
+  0 A$Introduction$300                                              00000122 GR
+  0 A$Introduction$301                                              00000124 GR
+  0 A$Introduction$302                                              00000125 GR
+  0 A$Introduction$303                                              00000126 GR
+  0 A$Introduction$307                                              00000128 GR
+  0 A$Introduction$308                                              0000012B GR
+  0 A$Introduction$309                                              0000012C GR
+  0 A$Introduction$310                                              0000012F GR
+  0 A$Introduction$311                                              00000130 GR
+  0 A$Introduction$312                                              00000133 GR
+  0 A$Introduction$313                                              00000135 GR
+  0 A$Introduction$318                                              00000137 GR
+  0 A$Introduction$319                                              00000138 GR
+  0 A$Introduction$320                                              0000013A GR
+  0 A$Introduction$321                                              0000013C GR
+  0 A$Introduction$322                                              0000013D GR
+  0 A$Introduction$323                                              0000013E GR
+  0 A$Introduction$327                                              00000140 GR
+  0 A$Introduction$328                                              00000143 GR
+  0 A$Introduction$329                                              00000144 GR
+  0 A$Introduction$330                                              00000147 GR
+  0 A$Introduction$331                                              00000148 GR
+  0 A$Introduction$332                                              0000014B GR
+  0 A$Introduction$333                                              0000014D GR
+  0 A$Introduction$338                                              0000014F GR
+  0 A$Introduction$339                                              00000150 GR
+  0 A$Introduction$340                                              00000152 GR
+  0 A$Introduction$341                                              00000154 GR
+  0 A$Introduction$342                                              00000155 GR
+  0 A$Introduction$343                                              00000156 GR
+  0 A$Introduction$347                                              00000158 GR
+  0 A$Introduction$348                                              0000015B GR
+  0 A$Introduction$349                                              0000015C GR
+  0 A$Introduction$350                                              0000015F GR
+  0 A$Introduction$351                                              00000160 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$Introduction$352                                              00000163 GR
+  0 A$Introduction$353                                              00000165 GR
+  0 A$Introduction$358                                              00000167 GR
+  0 A$Introduction$359                                              00000168 GR
+  0 A$Introduction$360                                              0000016A GR
+  0 A$Introduction$361                                              0000016C GR
+  0 A$Introduction$362                                              0000016D GR
+  0 A$Introduction$363                                              0000016E GR
+  0 A$Introduction$367                                              00000170 GR
+  0 A$Introduction$368                                              00000173 GR
+  0 A$Introduction$369                                              00000174 GR
+  0 A$Introduction$370                                              00000177 GR
+  0 A$Introduction$371                                              00000178 GR
+  0 A$Introduction$372                                              0000017B GR
+  0 A$Introduction$373                                              0000017D GR
+  0 A$Introduction$378                                              0000017F GR
+  0 A$Introduction$379                                              00000180 GR
+  0 A$Introduction$380                                              00000182 GR
+  0 A$Introduction$381                                              00000184 GR
+  0 A$Introduction$382                                              00000185 GR
+  0 A$Introduction$386                                              00000187 GR
+  0 A$Introduction$387                                              0000018A GR
+  0 A$Introduction$388                                              0000018B GR
+  0 A$Introduction$389                                              0000018E GR
+  0 A$Introduction$390                                              0000018F GR
+  0 A$Introduction$391                                              00000192 GR
+  0 A$Introduction$396                                              00000194 GR
+  0 A$Introduction$397                                              00000197 GR
+  0 A$Introduction$398                                              00000198 GR
+  0 A$Introduction$399                                              0000019B GR
+  0 A$Introduction$400                                              0000019C GR
+  0 A$Introduction$401                                              0000019D GR
+  0 A$Introduction$402                                              0000019F GR
+  0 A$Introduction$403                                              000001A1 GR
+  0 A$Introduction$404                                              000001A2 GR
+  0 A$Introduction$408                                              000001A4 GR
+  0 A$Introduction$409                                              000001A5 GR
+  0 A$Introduction$410                                              000001A6 GR
+  0 A$Introduction$411                                              000001A7 GR
+  0 A$Introduction$412                                              000001A8 GR
+  0 A$Introduction$417                                              000001AB GR
+  0 A$Introduction$418                                              000001AE GR
+  0 A$Introduction$419                                              000001AF GR
+  0 A$Introduction$420                                              000001B2 GR
+  0 A$Introduction$421                                              000001B3 GR
+  0 A$Introduction$429                                              000001B4 GR
+  0 A$Introduction$60                                               00000000 GR
+  0 A$Introduction$61                                               00000003 GR
+  0 A$Introduction$62                                               00000004 GR
+  0 A$Introduction$63                                               00000007 GR
+  0 A$Introduction$64                                               00000008 GR
+  0 A$Introduction$65                                               00000009 GR
+  0 A$Introduction$66                                               0000000A GR
+  0 A$Introduction$67                                               0000000B GR
+  0 A$Introduction$68                                               0000000E GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$Introduction$72                                               00000010 GR
+  0 A$Introduction$73                                               00000012 GR
+  0 A$Introduction$74                                               00000014 GR
+  0 A$Introduction$78                                               00000016 GR
+  0 A$Introduction$79                                               00000018 GR
+  0 A$Introduction$80                                               0000001A GR
+  0 A$Introduction$88                                               0000001C GR
+  0 A$Introduction$92                                               0000001F GR
+  0 A$Introduction$93                                               00000022 GR
+  0 A$Introduction$94                                               00000023 GR
+  0 A$Introduction$95                                               00000024 GR
+  0 A$Introduction$99                                               00000026 GR
+  0 C$Introduction.c$29$0_0$128                                 =   00000000 GR
+  0 C$Introduction.c$30$1_0$128                                 =   00000000 GR
+  0 C$Introduction.c$31$1_0$128                                 =   00000010 GR
+  0 C$Introduction.c$32$1_0$128                                 =   00000016 GR
+  0 C$Introduction.c$33$1_0$128                                 =   0000001C GR
+  0 C$Introduction.c$34$2_0$129                                 =   0000001C GR
+  0 C$Introduction.c$35$3_0$130                                 =   0000001F GR
+  0 C$Introduction.c$36$4_0$131                                 =   00000026 GR
+  0 C$Introduction.c$37$4_0$132                                 =   00000036 GR
+  0 C$Introduction.c$38$5_0$133                                 =   00000044 GR
+  0 C$Introduction.c$39$5_0$134                                 =   00000054 GR
+  0 C$Introduction.c$40$6_0$135                                 =   0000005A GR
+  0 C$Introduction.c$41$6_0$136                                 =   0000006A GR
+  0 C$Introduction.c$42$7_0$137                                 =   00000070 GR
+  0 C$Introduction.c$43$7_0$138                                 =   00000080 GR
+  0 C$Introduction.c$44$8_0$139                                 =   00000086 GR
+  0 C$Introduction.c$45$8_0$140                                 =   00000096 GR
+  0 C$Introduction.c$46$9_0$141                                 =   0000009C GR
+  0 C$Introduction.c$47$9_0$142                                 =   000000AC GR
+  0 C$Introduction.c$48$10_0$143                                =   000000B2 GR
+  0 C$Introduction.c$49$10_0$144                                =   000000C2 GR
+  0 C$Introduction.c$50$11_0$145                                =   000000C8 GR
+  0 C$Introduction.c$51$11_0$146                                =   000000D8 GR
+  0 C$Introduction.c$52$12_0$147                                =   000000DE GR
+  0 C$Introduction.c$53$12_0$148                                =   000000EE GR
+  0 C$Introduction.c$54$13_0$149                                =   000000F7 GR
+  0 C$Introduction.c$55$13_0$150                                =   00000107 GR
+  0 C$Introduction.c$56$14_0$151                                =   00000110 GR
+  0 C$Introduction.c$57$14_0$152                                =   0000011F GR
+  0 C$Introduction.c$58$15_0$153                                =   00000128 GR
+  0 C$Introduction.c$59$15_0$154                                =   00000137 GR
+  0 C$Introduction.c$60$16_0$155                                =   00000140 GR
+  0 C$Introduction.c$61$16_0$156                                =   0000014F GR
+  0 C$Introduction.c$62$17_0$157                                =   00000158 GR
+  0 C$Introduction.c$63$17_0$158                                =   00000167 GR
+  0 C$Introduction.c$64$18_0$159                                =   00000170 GR
+  0 C$Introduction.c$65$18_0$160                                =   0000017F GR
+  0 C$Introduction.c$66$19_0$161                                =   00000187 GR
+  0 C$Introduction.c$68$3_0$162                                 =   00000194 GR
+  0 C$Introduction.c$69$4_0$163                                 =   000001A4 GR
+  0 C$Introduction.c$71$4_0$164                                 =   000001AB GR
+  0 C$Introduction.c$74$1_0$128                                 =   000001B4 GR
+  7 FIntroduction$__xinit_frames_counter$0_0$0                  =   00000000 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 6
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  2 FIntroduction$frames_counter$0_0$0                          =   00000000 GR
+  0 G$load$0$0                                                  =   00000000 GR
+  0 XG$load$0$0                                                 =   000001B4 GR
+    _Intromap                                                       ******** GX
+    _LCDC_REG                                                       ******** GX
+  7 __xinit__frames_counter                                         00000000 R
+  2 _frames_counter                                                 00000000 R
+  0 _load                                                           00000000 GR
+    _set00                                                          ******** GX
+    _set01                                                          ******** GX
+    _set02                                                          ******** GX
+    _set03                                                          ******** GX
+    _set04                                                          ******** GX
+    _set05                                                          ******** GX
+    _set06                                                          ******** GX
+    _set07                                                          ******** GX
+    _set08                                                          ******** GX
+    _set09                                                          ******** GX
+    _set10                                                          ******** GX
+    _set11                                                          ******** GX
+    _set12                                                          ******** GX
+    _set13                                                          ******** GX
+    _set14                                                          ******** GX
+    _set15                                                          ******** GX
+    _set_bkg_data                                                   ******** GX
+    _set_bkg_tiles                                                  ******** GX
+    _wait_vbl_done                                                  ******** GX
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (GameBoy)                  Page 7
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size      1B7   flags    0
+   1 _DATA                                      size        0   flags    0
+   2 _INITIALIZED                               size        2   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        2   flags    0
+   8 _CABS                                      size        0   flags    8
+

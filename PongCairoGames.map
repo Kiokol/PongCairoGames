@@ -1,0 +1,497 @@
+ASxxxx Linker V03.00/V05.40 + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+.  .ABS.               00000000    00000000 =           0. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000000  .__.ABS.  |    00000000  _rMBC7_SR |    00000000  _rRAMG   
+     00000000  l__BASE   |    00000000  l__BSS    |    00000000  l__CABS  
+     00000000  l__CODE_0 |    00000000  l__DABS   |    00000000  l__HEADER
+     00000000  l__HEAP   |    00000000  l__HEAP_E |    00000000  l__HRAM  
+     00000000  l__LIT    |    00000000  s__CABS   |    00000000  s__DABS  
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HEADER |    00000000  s__HEADER
+     00000000  s__HEADER |    00000000  s__HRAM   |    00000000  s__HRAM12
+     00000001  l__GSFINA |    00000001  l__HEADER |    00000001  l__HEADER
+     00000001  l__HEADER |    00000001  l__HEADER |    00000001  l__HEADER
+     00000001  l__HEADER |    00000001  l__HEADER |    00000002  l__HEADER
+     00000002  l__HEADER |    00000002  l__HEADER |    00000003  l__HEADER
+     00000003  l__HRAM12 |    00000003  l__INITIA |    00000003  l__INITIA
+     00000005  l__HEADER |    00000006  l__HEADER |    00000007  l__HEADER
+     00000008  l__HEADER |    0000000C  l__GSINIT |    00000011  l__DATA  
+     00000030  l__HEADER |    00000060  l__HEADER |    000000AB  l__HEADER
+     000000EB  l__HOME   |    00000200  s__CODE   |    00002000  _rROMB0  
+     00003000  _rROMB1   |    00004000  _rMBC7_SR |    00004000  _rRAMB   
+     00005042  l__CODE   |    00005242  s__HOME   |    0000532D  s__BASE  
+     0000532D  s__CODE_0 |    0000532D  s__INITIA |    0000532D  s__LIT   
+     00005330  s__GSINIT |    0000533C  s__GSFINA |    00008000  __VRAM   
+     00008000  __VRAM800 |    00008800  __VRAM880 |    00009000  __VRAM900
+     00009800  __SCRN0   |    00009C00  __SCRN1   |    0000A000  __SRAM   
+     0000A000  _rMBC7_LA |    0000A010  _rMBC7_LA |    0000A020  _rMBC7_AC
+     0000A030  _rMBC7_AC |    0000A040  _rMBC7_AC |    0000A050  _rMBC7_AC
+     0000C000  __RAM     |    0000C000  _shadow_O |    0000C0A0  s__DATA  
+     0000C0B1  s__BSS    |    0000C0B1  s__INITIA |    0000C0B4  s__HEAP  
+     0000C0B4  s__HEAP_E |    0000D000  __RAMBANK |    0000E000  .STACK   
+     0000FE00  __OAMRAM  |    0000FF00  _P1_REG   |    0000FF00  __IO     
+     0000FF01  _SB_REG   |    0000FF02  _SC_REG   |    0000FF04  _DIV_REG 
+     0000FF05  _TIMA_REG |    0000FF06  _TMA_REG  |    0000FF07  _TAC_REG 
+     0000FF0F  _IF_REG   |    0000FF10  _NR10_REG |    0000FF11  _NR11_REG
+     0000FF12  _NR12_REG |    0000FF13  _NR13_REG |    0000FF14  _NR14_REG
+     0000FF16  _NR21_REG |    0000FF17  _NR22_REG |    0000FF18  _NR23_REG
+     0000FF19  _NR24_REG |    0000FF1A  _NR30_REG |    0000FF1B  _NR31_REG
+     0000FF1C  _NR32_REG |    0000FF1D  _NR33_REG |    0000FF1E  _NR34_REG
+     0000FF20  _NR41_REG |    0000FF21  _NR42_REG |    0000FF22  _NR43_REG
+     0000FF23  _NR44_REG |    0000FF24  _NR50_REG |    0000FF25  _NR51_REG
+     0000FF26  _NR52_REG |    0000FF30  _AUD3WAVE |    0000FF30  _PCM_SAMP
+     0000FF30  __AUD3WAV |    0000FF40  _LCDC_REG |    0000FF41  _STAT_REG
+     0000FF42  _SCY_REG  |    0000FF43  _SCX_REG  |    0000FF44  _LY_REG  
+     0000FF45  _LYC_REG  |    0000FF46  _DMA_REG  |    0000FF47  _BGP_REG 
+     0000FF48  _OBP0_REG |    0000FF49  _OBP1_REG |    0000FF4A  _WY_REG  
+     0000FF4B  _WX_REG   |    0000FF4D  _KEY1_REG |    0000FF4F  _VBK_REG 
+     0000FF51  _HDMA1_RE |    0000FF52  _HDMA2_RE |    0000FF53  _HDMA3_RE
+     0000FF54  _HDMA4_RE |    0000FF55  _HDMA5_RE |    0000FF56  _RP_REG  
+ASxxxx Linker V03.00/V05.40 + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+.  .ABS.               00000000    00000000 =           0. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     0000FF68  _BCPS_REG |    0000FF69  _BCPD_REG |    0000FF6A  _OCPS_REG
+     0000FF6B  _OCPD_REG |    0000FF70  _SVBK_REG |    0000FF76  _PCM12_RE
+     0000FF77  _PCM34_RE |    0000FF80  .refresh_ |    0000FF80  __HRAM   
+     0000FFFF  _IE_REG  
+ASxxxx Linker V03.00/V05.40 + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_CODE                  00000200    00005042 =       20546. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000200  A$main$62 |    00000200  C$main.c$ |    00000200  C$main.c$
+     00000200  C$main.c$ |    00000200  G$main$0$ |    00000200  XG$main$0
+     00000200  _main     |    00000203  A$Introdu |    00000203  C$Introdu
+     00000203  C$Introdu |    00000203  G$load$0$ |    00000203  _load    
+     00000206  A$Introdu |    00000207  A$Introdu |    0000020A  A$Introdu
+     0000020B  A$Introdu |    0000020C  A$Introdu |    0000020D  A$Introdu
+     0000020E  A$Introdu |    00000211  A$Introdu |    00000213  A$Introdu
+     00000213  C$Introdu |    00000215  A$Introdu |    00000217  A$Introdu
+     00000219  A$Introdu |    00000219  C$Introdu |    0000021B  A$Introdu
+     0000021D  A$Introdu |    0000021F  A$Introdu |    0000021F  C$Introdu
+     0000021F  C$Introdu |    00000222  A$Introdu |    00000222  C$Introdu
+     00000225  A$Introdu |    00000226  A$Introdu |    00000227  A$Introdu
+     00000229  A$Introdu |    00000229  C$Introdu |    0000022C  A$Introdu
+     0000022D  A$Introdu |    00000230  A$Introdu |    00000231  A$Introdu
+     00000234  A$Introdu |    00000236  A$Introdu |    00000239  A$Introdu
+     00000239  C$Introdu |    0000023C  A$Introdu |    0000023D  A$Introdu
+     00000240  A$Introdu |    00000241  A$Introdu |    00000242  A$Introdu
+     00000244  A$Introdu |    00000245  A$Introdu |    00000247  A$Introdu
+     00000247  C$Introdu |    0000024A  A$Introdu |    0000024B  A$Introdu
+     0000024E  A$Introdu |    0000024F  A$Introdu |    00000252  A$Introdu
+     00000254  A$Introdu |    00000257  A$Introdu |    00000257  C$Introdu
+     00000258  A$Introdu |    0000025A  A$Introdu |    0000025B  A$Introdu
+     0000025D  A$Introdu |    0000025D  C$Introdu |    00000260  A$Introdu
+     00000261  A$Introdu |    00000264  A$Introdu |    00000265  A$Introdu
+     00000268  A$Introdu |    0000026A  A$Introdu |    0000026D  A$Introdu
+     0000026D  C$Introdu |    0000026E  A$Introdu |    00000270  A$Introdu
+     00000271  A$Introdu |    00000273  A$Introdu |    00000273  C$Introdu
+     00000276  A$Introdu |    00000277  A$Introdu |    0000027A  A$Introdu
+     0000027B  A$Introdu |    0000027E  A$Introdu |    00000280  A$Introdu
+     00000283  A$Introdu |    00000283  C$Introdu |    00000284  A$Introdu
+     00000286  A$Introdu |    00000287  A$Introdu |    00000289  A$Introdu
+     00000289  C$Introdu |    0000028C  A$Introdu |    0000028D  A$Introdu
+     00000290  A$Introdu |    00000291  A$Introdu |    00000294  A$Introdu
+     00000296  A$Introdu |    00000299  A$Introdu |    00000299  C$Introdu
+     0000029A  A$Introdu |    0000029C  A$Introdu |    0000029D  A$Introdu
+     0000029F  A$Introdu |    0000029F  C$Introdu |    000002A2  A$Introdu
+     000002A3  A$Introdu |    000002A6  A$Introdu |    000002A7  A$Introdu
+     000002AA  A$Introdu |    000002AC  A$Introdu |    000002AF  A$Introdu
+     000002AF  C$Introdu |    000002B0  A$Introdu |    000002B2  A$Introdu
+     000002B3  A$Introdu |    000002B5  A$Introdu |    000002B5  C$Introdu
+     000002B8  A$Introdu |    000002B9  A$Introdu |    000002BC  A$Introdu
+     000002BD  A$Introdu |    000002C0  A$Introdu |    000002C2  A$Introdu
+     000002C5  A$Introdu |    000002C5  C$Introdu |    000002C6  A$Introdu
+     000002C8  A$Introdu |    000002C9  A$Introdu |    000002CB  A$Introdu
+     000002CB  C$Introdu |    000002CE  A$Introdu |    000002CF  A$Introdu
+     000002D2  A$Introdu |    000002D3  A$Introdu |    000002D6  A$Introdu
+     000002D8  A$Introdu |    000002DB  A$Introdu |    000002DB  C$Introdu
+     000002DC  A$Introdu |    000002DE  A$Introdu |    000002DF  A$Introdu
+     000002E1  A$Introdu |    000002E1  C$Introdu |    000002E4  A$Introdu
+     000002E5  A$Introdu |    000002E8  A$Introdu |    000002E9  A$Introdu
+ASxxxx Linker V03.00/V05.40 + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_CODE                  00000200    00005042 =       20546. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     000002EC  A$Introdu |    000002EE  A$Introdu |    000002F1  A$Introdu
+     000002F1  C$Introdu |    000002F2  A$Introdu |    000002F4  A$Introdu
+     000002F6  A$Introdu |    000002F7  A$Introdu |    000002F8  A$Introdu
+     000002FA  A$Introdu |    000002FA  C$Introdu |    000002FD  A$Introdu
+     000002FE  A$Introdu |    00000301  A$Introdu |    00000302  A$Introdu
+     00000305  A$Introdu |    00000307  A$Introdu |    0000030A  A$Introdu
+     0000030A  C$Introdu |    0000030B  A$Introdu |    0000030D  A$Introdu
+     0000030F  A$Introdu |    00000310  A$Introdu |    00000311  A$Introdu
+     00000313  A$Introdu |    00000313  C$Introdu |    00000316  A$Introdu
+     00000317  A$Introdu |    0000031A  A$Introdu |    0000031B  A$Introdu
+     0000031E  A$Introdu |    00000320  A$Introdu |    00000322  A$Introdu
+     00000322  C$Introdu |    00000323  A$Introdu |    00000325  A$Introdu
+     00000327  A$Introdu |    00000328  A$Introdu |    00000329  A$Introdu
+     0000032B  A$Introdu |    0000032B  C$Introdu |    0000032E  A$Introdu
+     0000032F  A$Introdu |    00000332  A$Introdu |    00000333  A$Introdu
+     00000336  A$Introdu |    00000338  A$Introdu |    0000033A  A$Introdu
+     0000033A  C$Introdu |    0000033B  A$Introdu |    0000033D  A$Introdu
+     0000033F  A$Introdu |    00000340  A$Introdu |    00000341  A$Introdu
+     00000343  A$Introdu |    00000343  C$Introdu |    00000346  A$Introdu
+     00000347  A$Introdu |    0000034A  A$Introdu |    0000034B  A$Introdu
+     0000034E  A$Introdu |    00000350  A$Introdu |    00000352  A$Introdu
+     00000352  C$Introdu |    00000353  A$Introdu |    00000355  A$Introdu
+     00000357  A$Introdu |    00000358  A$Introdu |    00000359  A$Introdu
+     0000035B  A$Introdu |    0000035B  C$Introdu |    0000035E  A$Introdu
+     0000035F  A$Introdu |    00000362  A$Introdu |    00000363  A$Introdu
+     00000366  A$Introdu |    00000368  A$Introdu |    0000036A  A$Introdu
+     0000036A  C$Introdu |    0000036B  A$Introdu |    0000036D  A$Introdu
+     0000036F  A$Introdu |    00000370  A$Introdu |    00000371  A$Introdu
+     00000373  A$Introdu |    00000373  C$Introdu |    00000376  A$Introdu
+     00000377  A$Introdu |    0000037A  A$Introdu |    0000037B  A$Introdu
+     0000037E  A$Introdu |    00000380  A$Introdu |    00000382  A$Introdu
+     00000382  C$Introdu |    00000383  A$Introdu |    00000385  A$Introdu
+     00000387  A$Introdu |    00000388  A$Introdu |    0000038A  A$Introdu
+     0000038A  C$Introdu |    0000038D  A$Introdu |    0000038E  A$Introdu
+     00000391  A$Introdu |    00000392  A$Introdu |    00000395  A$Introdu
+     00000397  A$Introdu |    00000397  C$Introdu |    0000039A  A$Introdu
+     0000039B  A$Introdu |    0000039E  A$Introdu |    0000039F  A$Introdu
+     000003A0  A$Introdu |    000003A2  A$Introdu |    000003A4  A$Introdu
+     000003A5  A$Introdu |    000003A7  A$Introdu |    000003A7  C$Introdu
+     000003A8  A$Introdu |    000003A9  A$Introdu |    000003AA  A$Introdu
+     000003AB  A$Introdu |    000003AE  A$Introdu |    000003AE  C$Introdu
+     000003B1  A$Introdu |    000003B2  A$Introdu |    000003B5  A$Introdu
+     000003B6  A$Introdu |    000003B7  A$Introdu |    000003B7  C$Introdu
+     000003B7  XG$load$0 |    000003BA  G$Introma |    000003BA  _Intromap
+     00000522  G$set00$0 |    00000522  _set00    |    000009F2  G$set01$0
+     000009F2  _set01    |    00000EC2  G$set02$0 |    00000EC2  _set02   
+     000013A2  G$set03$0 |    000013A2  _set03    |    00001882  G$set04$0
+     00001882  _set04    |    00001D52  G$set05$0 |    00001D52  _set05   
+     00002222  G$set06$0 |    00002222  _set06    |    000026F2  G$set07$0
+     000026F2  _set07    |    00002BC2  G$set08$0 |    00002BC2  _set08   
+     00003092  G$set09$0 |    00003092  _set09    |    00003562  G$set10$0
+ASxxxx Linker V03.00/V05.40 + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_CODE                  00000200    00005042 =       20546. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00003562  _set10    |    00003A32  G$set11$0 |    00003A32  _set11   
+     00003F02  G$set12$0 |    00003F02  _set12    |    000043D2  G$set13$0
+     000043D2  _set13    |    000048A2  G$set14$0 |    000048A2  _set14   
+     00004D72  G$set15$0 |    00004D72  _set15   
+ASxxxx Linker V03.00/V05.40 + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER0               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000020  .call_hl 
+ASxxxx Linker V03.00/V05.40 + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER1               00000000    00000005 =           5. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000028  .MemsetSm
+ASxxxx Linker V03.00/V05.40 + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER2               00000000    00000007 =           7. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000030  .MemcpySm
+ASxxxx Linker V03.00/V05.40 + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER3               00000000    00000008 =           8. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER4               00000000    00000060 =          96. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000080  .int      |    0000008F  _wait_int |    0000009C  __standar
+     000000AB  _refresh_ |    000000CC  _set_inte
+ASxxxx Linker V03.00/V05.40 + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER5               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER6               00000000    00000002 =           2. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER7               00000000    00000030 =          48. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER8               00000000    00000006 =           6. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER9               00000000    00000003 =           3. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 16.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERa               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 17.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERb               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 18.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERc               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 19.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERd               00000000    00000002 =           2. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 20.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERe               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 21.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADERf               00000000    00000001 =           1. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 22.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER10              00000000    00000002 =           2. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 23.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HEADER11              00000000    000000AB =         171. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00000150  .reset    |    00000150  _reset    |    00000157  .code_sta
+     000001B9  _exit     |    000001BD  .wait_vbl |    000001BD  _vsync   
+     000001BD  _wait_vbl |    000001CD  .remove_V |    000001CD  _remove_V
+     000001D0  .remove_i |    000001ED  .add_VBL  |    000001ED  _add_VBL 
+     000001F0  .add_int 
+ASxxxx Linker V03.00/V05.40 + sdld,  page 24.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HOME                  00005242    000000EB =         235. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00005242  .memset_s |    0000524B  .memcpy_s |    00005268  .display_
+     00005268  _display_ |    00005280  _set_tile |    00005285  _set_bkg_
+     00005285  _set_win_ |    0000528D  _set_spri |    000052BD  _set_bkg_
+     000052D1  .set_xy_w |    000052DA  .set_xy_b |    000052E9  .set_xy_t
+ASxxxx Linker V03.00/V05.40 + sdld,  page 25.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_INITIALIZER           0000532D    00000003 =           3. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     0000532D  FIntroduc
+ASxxxx Linker V03.00/V05.40 + sdld,  page 26.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_GSINIT                00005330    0000000C =          12. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     00005330  gsinit   
+ASxxxx Linker V03.00/V05.40 + sdld,  page 27.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_GSFINAL               0000533C    00000001 =           1. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+ASxxxx Linker V03.00/V05.40 + sdld,  page 28.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_DATA                  0000C0A0    00000011 =          17. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     0000C0A0  __cpu     |    0000C0A1  __is_GBA  |    0000C0A2  .mode    
+     0000C0A3  .sys_time |    0000C0A3  _sys_time |    0000C0A5  .int_0x40
+ASxxxx Linker V03.00/V05.40 + sdld,  page 29.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_INITIALIZED           0000C0B1    00000003 =           3. bytes (REL,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     0000C0B1  FIntroduc |    0000C0B3  __map_til
+ASxxxx Linker V03.00/V05.40 + sdld,  page 30.
+Hexadecimal  [32-Bits]
+
+Area                       Addr        Size        Decimal Bytes (Attributes)
+--------------------       ----        ----        ------- ----- ------------
+_HRAM12                00000000    00000003 =           3. bytes (ABS,CON)
+
+        Value  Global            Value  Global            Value  Global    
+        -----  ------            -----  ------            -----  ------    
+     0000FF90  __current |    0000FF91  __vbl_don |    0000FF92  __shadow_
+ASxxxx Linker V03.00/V05.40 + sdld,  page 31.
+
+Files Linked                              [ module(s) ]
+
+/opt/gbdk/lib/gb/crt0.o                   [ Runtime ]
+main.o                                    [ main ]
+Introduction.o                            [ Introduction ]
+intro.o                                   [ intro ]
+set00.o                                   [ set00 ]
+set01.o                                   [ set01 ]
+set02.o                                   [ set02 ]
+set03.o                                   [ set03 ]
+set04.o                                   [ set04 ]
+set05.o                                   [ set05 ]
+set06.o                                   [ set06 ]
+set07.o                                   [ set07 ]
+set08.o                                   [ set08 ]
+set09.o                                   [ set09 ]
+set10.o                                   [ set10 ]
+set11.o                                   [ set11 ]
+set12.o                                   [ set12 ]
+set13.o                                   [ set13 ]
+set14.o                                   [ set14 ]
+set15.o                                   [ set15 ]
+
+
+Libraries Linked                          [ object file ]
+
+/opt/gbdk/lib/gb/gb.lib                   [ sfr.o ]
+/opt/gbdk/lib/gb/gb.lib                   [ set_data.o ]
+/opt/gbdk/lib/gb/gb.lib                   [ set_bk_t.o ]
+/opt/gbdk/lib/gb/gb.lib                   [ set_xy_t.o ]
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 32.
+
+User Base Address Definitions
+
+_DATA=0xC0A0
+_CODE=0x0200
+ASxxxx Linker V03.00/V05.40 + sdld,  page 33.
+
+User Global Definitions
+
+_shadow_OAM=0xC000
+.STACK=0xE000
+.refresh_OAM=0xFF80
+
+

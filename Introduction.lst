@@ -1,0 +1,435 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ISO C Compiler
+                                      3 ; Version 4.5.1 #15267 (Linux)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module Introduction
+                                      6 	
+                                      7 ;--------------------------------------------------------
+                                      8 ; Public variables in this module
+                                      9 ;--------------------------------------------------------
+                                     10 	.globl _set_bkg_tiles
+                                     11 	.globl _set_bkg_data
+                                     12 	.globl _wait_vbl_done
+                                     13 	.globl _load
+                                     14 ;--------------------------------------------------------
+                                     15 ; special function registers
+                                     16 ;--------------------------------------------------------
+                                     17 ;--------------------------------------------------------
+                                     18 ; ram data
+                                     19 ;--------------------------------------------------------
+                                     20 	.area _DATA
+                                     21 ;--------------------------------------------------------
+                                     22 ; ram data
+                                     23 ;--------------------------------------------------------
+                                     24 	.area _INITIALIZED
+                         00000000    25 FIntroduction$frames_counter$0_0$0==.
+    00000000                         26 _frames_counter:
+    00000000                         27 	.ds 2
+                                     28 ;--------------------------------------------------------
+                                     29 ; absolute external ram data
+                                     30 ;--------------------------------------------------------
+                                     31 	.area _DABS (ABS)
+                                     32 ;--------------------------------------------------------
+                                     33 ; global & static initialisations
+                                     34 ;--------------------------------------------------------
+                                     35 	.area _HOME
+                                     36 	.area _GSINIT
+                                     37 	.area _GSFINAL
+                                     38 	.area _GSINIT
+                                     39 ;--------------------------------------------------------
+                                     40 ; Home
+                                     41 ;--------------------------------------------------------
+                                     42 	.area _HOME
+                                     43 	.area _HOME
+                                     44 ;--------------------------------------------------------
+                                     45 ; code
+                                     46 ;--------------------------------------------------------
+                                     47 	.area _CODE
+                         00000000    48 	G$load$0$0	= .
+                                     49 	.globl	G$load$0$0
+                         00000000    50 	C$Introduction.c$29$0_0$128	= .
+                                     51 	.globl	C$Introduction.c$29$0_0$128
+                                     52 ;Introduction.c:29: void load(void) {
+                                     53 ;	---------------------------------
+                                     54 ; Function load
+                                     55 ; ---------------------------------
+    00000000                         56 _load::
+                         00000000    57 	C$Introduction.c$30$1_0$128	= .
+                                     58 	.globl	C$Introduction.c$30$1_0$128
+                                     59 ;Introduction.c:30: set_bkg_tiles(0, 0, 20, 18, Intromap);
+    00000000 11r00r00         [12]   60 	ld	de, #_Intromap
+    00000003 D5               [16]   61 	push	de
+    00000004 21 14 12         [12]   62 	ld	hl, #0x1214
+    00000007 E5               [16]   63 	push	hl
+    00000008 AF               [ 4]   64 	xor	a, a
+    00000009 0F               [ 4]   65 	rrca
+    0000000A F5               [16]   66 	push	af
+    0000000B CDr00r00         [24]   67 	call	_set_bkg_tiles
+    0000000E E8 06            [16]   68 	add	sp, #6
+                         00000010    69 	C$Introduction.c$31$1_0$128	= .
+                                     70 	.globl	C$Introduction.c$31$1_0$128
+                                     71 ;Introduction.c:31: DISPLAY_ON;
+    00000010 F0r00            [12]   72 	ldh	a, (_LCDC_REG + 0)
+    00000012 F6 80            [ 8]   73 	or	a, #0x80
+    00000014 E0r00            [12]   74 	ldh	(_LCDC_REG + 0), a
+                         00000016    75 	C$Introduction.c$32$1_0$128	= .
+                                     76 	.globl	C$Introduction.c$32$1_0$128
+                                     77 ;Introduction.c:32: SHOW_BKG;
+    00000016 F0r00            [12]   78 	ldh	a, (_LCDC_REG + 0)
+    00000018 F6 01            [ 8]   79 	or	a, #0x01
+    0000001A E0r00            [12]   80 	ldh	(_LCDC_REG + 0), a
+                         0000001C    81 	C$Introduction.c$33$1_0$128	= .
+                                     82 	.globl	C$Introduction.c$33$1_0$128
+                                     83 ;Introduction.c:33: while (true) {
+    0000001C                         84 00152$:
+                         0000001C    85 	C$Introduction.c$34$2_0$129	= .
+                                     86 	.globl	C$Introduction.c$34$2_0$129
+                                     87 ;Introduction.c:34: wait_vbl_done();
+    0000001C CDr00r00         [24]   88 	call	_wait_vbl_done
+                         0000001F    89 	C$Introduction.c$35$3_0$130	= .
+                                     90 	.globl	C$Introduction.c$35$3_0$130
+                                     91 ;Introduction.c:35: if (frames_counter == 0) {
+    0000001F 21r01r00         [12]   92 	ld	hl, #_frames_counter + 1
+    00000022 3A               [ 8]   93 	ld	a, (hl-)
+    00000023 B6               [ 8]   94 	or	a, (hl)
+    00000024 20 10            [12]   95 	jr	NZ, 00146$
+                         00000026    96 	C$Introduction.c$36$4_0$131	= .
+                                     97 	.globl	C$Introduction.c$36$4_0$131
+                                     98 ;Introduction.c:36: set_bkg_data(0, 77, set00);
+    00000026 11r00r00         [12]   99 	ld	de, #_set00
+    00000029 D5               [16]  100 	push	de
+    0000002A 21 00 4D         [12]  101 	ld	hl, #0x4d00
+    0000002D E5               [16]  102 	push	hl
+    0000002E CDr00r00         [24]  103 	call	_set_bkg_data
+    00000031 E8 04            [16]  104 	add	sp, #4
+    00000033 C3r94r01         [16]  105 	jp	00147$
+    00000036                        106 00146$:
+                         00000036   107 	C$Introduction.c$37$4_0$132	= .
+                                    108 	.globl	C$Introduction.c$37$4_0$132
+                                    109 ;Introduction.c:37: }else if (frames_counter == 30) {
+    00000036 FAr00r00         [16]  110 	ld	a, (_frames_counter)
+    00000039 4F               [ 4]  111 	ld	c, a
+    0000003A 21r01r00         [12]  112 	ld	hl, #_frames_counter + 1
+    0000003D 46               [ 8]  113 	ld	b, (hl)
+    0000003E 79               [ 4]  114 	ld	a, c
+    0000003F D6 1E            [ 8]  115 	sub	a, #0x1e
+    00000041 B0               [ 4]  116 	or	a, b
+    00000042 20 10            [12]  117 	jr	NZ, 00143$
+                         00000044   118 	C$Introduction.c$38$5_0$133	= .
+                                    119 	.globl	C$Introduction.c$38$5_0$133
+                                    120 ;Introduction.c:38: set_bkg_data(0, 77, set01);
+    00000044 11r00r00         [12]  121 	ld	de, #_set01
+    00000047 D5               [16]  122 	push	de
+    00000048 21 00 4D         [12]  123 	ld	hl, #0x4d00
+    0000004B E5               [16]  124 	push	hl
+    0000004C CDr00r00         [24]  125 	call	_set_bkg_data
+    0000004F E8 04            [16]  126 	add	sp, #4
+    00000051 C3r94r01         [16]  127 	jp	00147$
+    00000054                        128 00143$:
+                         00000054   129 	C$Introduction.c$39$5_0$134	= .
+                                    130 	.globl	C$Introduction.c$39$5_0$134
+                                    131 ;Introduction.c:39: }else if (frames_counter == 60) {
+    00000054 79               [ 4]  132 	ld	a, c
+    00000055 D6 3C            [ 8]  133 	sub	a, #0x3c
+    00000057 B0               [ 4]  134 	or	a, b
+    00000058 20 10            [12]  135 	jr	NZ, 00140$
+                         0000005A   136 	C$Introduction.c$40$6_0$135	= .
+                                    137 	.globl	C$Introduction.c$40$6_0$135
+                                    138 ;Introduction.c:40: set_bkg_data(0, 77, set02);
+    0000005A 11r00r00         [12]  139 	ld	de, #_set02
+    0000005D D5               [16]  140 	push	de
+    0000005E 21 00 4D         [12]  141 	ld	hl, #0x4d00
+    00000061 E5               [16]  142 	push	hl
+    00000062 CDr00r00         [24]  143 	call	_set_bkg_data
+    00000065 E8 04            [16]  144 	add	sp, #4
+    00000067 C3r94r01         [16]  145 	jp	00147$
+    0000006A                        146 00140$:
+                         0000006A   147 	C$Introduction.c$41$6_0$136	= .
+                                    148 	.globl	C$Introduction.c$41$6_0$136
+                                    149 ;Introduction.c:41: }else if (frames_counter == 90) {
+    0000006A 79               [ 4]  150 	ld	a, c
+    0000006B D6 5A            [ 8]  151 	sub	a, #0x5a
+    0000006D B0               [ 4]  152 	or	a, b
+    0000006E 20 10            [12]  153 	jr	NZ, 00137$
+                         00000070   154 	C$Introduction.c$42$7_0$137	= .
+                                    155 	.globl	C$Introduction.c$42$7_0$137
+                                    156 ;Introduction.c:42: set_bkg_data(0, 77, set03);
+    00000070 11r00r00         [12]  157 	ld	de, #_set03
+    00000073 D5               [16]  158 	push	de
+    00000074 21 00 4D         [12]  159 	ld	hl, #0x4d00
+    00000077 E5               [16]  160 	push	hl
+    00000078 CDr00r00         [24]  161 	call	_set_bkg_data
+    0000007B E8 04            [16]  162 	add	sp, #4
+    0000007D C3r94r01         [16]  163 	jp	00147$
+    00000080                        164 00137$:
+                         00000080   165 	C$Introduction.c$43$7_0$138	= .
+                                    166 	.globl	C$Introduction.c$43$7_0$138
+                                    167 ;Introduction.c:43: }else if (frames_counter == 120) {
+    00000080 79               [ 4]  168 	ld	a, c
+    00000081 D6 78            [ 8]  169 	sub	a, #0x78
+    00000083 B0               [ 4]  170 	or	a, b
+    00000084 20 10            [12]  171 	jr	NZ, 00134$
+                         00000086   172 	C$Introduction.c$44$8_0$139	= .
+                                    173 	.globl	C$Introduction.c$44$8_0$139
+                                    174 ;Introduction.c:44: set_bkg_data(0, 77, set04);
+    00000086 01r00r00         [12]  175 	ld	bc, #_set04
+    00000089 C5               [16]  176 	push	bc
+    0000008A 21 00 4D         [12]  177 	ld	hl, #0x4d00
+    0000008D E5               [16]  178 	push	hl
+    0000008E CDr00r00         [24]  179 	call	_set_bkg_data
+    00000091 E8 04            [16]  180 	add	sp, #4
+    00000093 C3r94r01         [16]  181 	jp	00147$
+    00000096                        182 00134$:
+                         00000096   183 	C$Introduction.c$45$8_0$140	= .
+                                    184 	.globl	C$Introduction.c$45$8_0$140
+                                    185 ;Introduction.c:45: }else if (frames_counter == 150) {
+    00000096 79               [ 4]  186 	ld	a, c
+    00000097 D6 96            [ 8]  187 	sub	a, #0x96
+    00000099 B0               [ 4]  188 	or	a, b
+    0000009A 20 10            [12]  189 	jr	NZ, 00131$
+                         0000009C   190 	C$Introduction.c$46$9_0$141	= .
+                                    191 	.globl	C$Introduction.c$46$9_0$141
+                                    192 ;Introduction.c:46: set_bkg_data(0, 77, set05);
+    0000009C 11r00r00         [12]  193 	ld	de, #_set05
+    0000009F D5               [16]  194 	push	de
+    000000A0 21 00 4D         [12]  195 	ld	hl, #0x4d00
+    000000A3 E5               [16]  196 	push	hl
+    000000A4 CDr00r00         [24]  197 	call	_set_bkg_data
+    000000A7 E8 04            [16]  198 	add	sp, #4
+    000000A9 C3r94r01         [16]  199 	jp	00147$
+    000000AC                        200 00131$:
+                         000000AC   201 	C$Introduction.c$47$9_0$142	= .
+                                    202 	.globl	C$Introduction.c$47$9_0$142
+                                    203 ;Introduction.c:47: }else if (frames_counter == 180) {
+    000000AC 79               [ 4]  204 	ld	a, c
+    000000AD D6 B4            [ 8]  205 	sub	a, #0xb4
+    000000AF B0               [ 4]  206 	or	a, b
+    000000B0 20 10            [12]  207 	jr	NZ, 00128$
+                         000000B2   208 	C$Introduction.c$48$10_0$143	= .
+                                    209 	.globl	C$Introduction.c$48$10_0$143
+                                    210 ;Introduction.c:48: set_bkg_data(0, 77, set06);
+    000000B2 11r00r00         [12]  211 	ld	de, #_set06
+    000000B5 D5               [16]  212 	push	de
+    000000B6 21 00 4D         [12]  213 	ld	hl, #0x4d00
+    000000B9 E5               [16]  214 	push	hl
+    000000BA CDr00r00         [24]  215 	call	_set_bkg_data
+    000000BD E8 04            [16]  216 	add	sp, #4
+    000000BF C3r94r01         [16]  217 	jp	00147$
+    000000C2                        218 00128$:
+                         000000C2   219 	C$Introduction.c$49$10_0$144	= .
+                                    220 	.globl	C$Introduction.c$49$10_0$144
+                                    221 ;Introduction.c:49: }else if (frames_counter == 210) {
+    000000C2 79               [ 4]  222 	ld	a, c
+    000000C3 D6 D2            [ 8]  223 	sub	a, #0xd2
+    000000C5 B0               [ 4]  224 	or	a, b
+    000000C6 20 10            [12]  225 	jr	NZ, 00125$
+                         000000C8   226 	C$Introduction.c$50$11_0$145	= .
+                                    227 	.globl	C$Introduction.c$50$11_0$145
+                                    228 ;Introduction.c:50: set_bkg_data(0, 77, set07);
+    000000C8 11r00r00         [12]  229 	ld	de, #_set07
+    000000CB D5               [16]  230 	push	de
+    000000CC 21 00 4D         [12]  231 	ld	hl, #0x4d00
+    000000CF E5               [16]  232 	push	hl
+    000000D0 CDr00r00         [24]  233 	call	_set_bkg_data
+    000000D3 E8 04            [16]  234 	add	sp, #4
+    000000D5 C3r94r01         [16]  235 	jp	00147$
+    000000D8                        236 00125$:
+                         000000D8   237 	C$Introduction.c$51$11_0$146	= .
+                                    238 	.globl	C$Introduction.c$51$11_0$146
+                                    239 ;Introduction.c:51: }else if (frames_counter == 240) {
+    000000D8 79               [ 4]  240 	ld	a, c
+    000000D9 D6 F0            [ 8]  241 	sub	a, #0xf0
+    000000DB B0               [ 4]  242 	or	a, b
+    000000DC 20 10            [12]  243 	jr	NZ, 00122$
+                         000000DE   244 	C$Introduction.c$52$12_0$147	= .
+                                    245 	.globl	C$Introduction.c$52$12_0$147
+                                    246 ;Introduction.c:52: set_bkg_data(0, 77, set08);
+    000000DE 11r00r00         [12]  247 	ld	de, #_set08
+    000000E1 D5               [16]  248 	push	de
+    000000E2 21 00 4D         [12]  249 	ld	hl, #0x4d00
+    000000E5 E5               [16]  250 	push	hl
+    000000E6 CDr00r00         [24]  251 	call	_set_bkg_data
+    000000E9 E8 04            [16]  252 	add	sp, #4
+    000000EB C3r94r01         [16]  253 	jp	00147$
+    000000EE                        254 00122$:
+                         000000EE   255 	C$Introduction.c$53$12_0$148	= .
+                                    256 	.globl	C$Introduction.c$53$12_0$148
+                                    257 ;Introduction.c:53: }else if (frames_counter == 270) {
+    000000EE 79               [ 4]  258 	ld	a, c
+    000000EF D6 0E            [ 8]  259 	sub	a, #0x0e
+    000000F1 20 14            [12]  260 	jr	NZ, 00119$
+    000000F3 78               [ 4]  261 	ld	a, b
+    000000F4 3D               [ 4]  262 	dec	a
+    000000F5 20 10            [12]  263 	jr	NZ, 00119$
+                         000000F7   264 	C$Introduction.c$54$13_0$149	= .
+                                    265 	.globl	C$Introduction.c$54$13_0$149
+                                    266 ;Introduction.c:54: set_bkg_data(0, 77, set09);
+    000000F7 11r00r00         [12]  267 	ld	de, #_set09
+    000000FA D5               [16]  268 	push	de
+    000000FB 21 00 4D         [12]  269 	ld	hl, #0x4d00
+    000000FE E5               [16]  270 	push	hl
+    000000FF CDr00r00         [24]  271 	call	_set_bkg_data
+    00000102 E8 04            [16]  272 	add	sp, #4
+    00000104 C3r94r01         [16]  273 	jp	00147$
+    00000107                        274 00119$:
+                         00000107   275 	C$Introduction.c$55$13_0$150	= .
+                                    276 	.globl	C$Introduction.c$55$13_0$150
+                                    277 ;Introduction.c:55: }else if (frames_counter == 300) {
+    00000107 79               [ 4]  278 	ld	a, c
+    00000108 D6 2C            [ 8]  279 	sub	a, #0x2c
+    0000010A 20 13            [12]  280 	jr	NZ, 00116$
+    0000010C 78               [ 4]  281 	ld	a, b
+    0000010D 3D               [ 4]  282 	dec	a
+    0000010E 20 0F            [12]  283 	jr	NZ, 00116$
+                         00000110   284 	C$Introduction.c$56$14_0$151	= .
+                                    285 	.globl	C$Introduction.c$56$14_0$151
+                                    286 ;Introduction.c:56: set_bkg_data(0, 77, set10);
+    00000110 11r00r00         [12]  287 	ld	de, #_set10
+    00000113 D5               [16]  288 	push	de
+    00000114 21 00 4D         [12]  289 	ld	hl, #0x4d00
+    00000117 E5               [16]  290 	push	hl
+    00000118 CDr00r00         [24]  291 	call	_set_bkg_data
+    0000011B E8 04            [16]  292 	add	sp, #4
+    0000011D 18 75            [12]  293 	jr	00147$
+    0000011F                        294 00116$:
+                         0000011F   295 	C$Introduction.c$57$14_0$152	= .
+                                    296 	.globl	C$Introduction.c$57$14_0$152
+                                    297 ;Introduction.c:57: }else if (frames_counter == 330) {
+    0000011F 79               [ 4]  298 	ld	a, c
+    00000120 D6 4A            [ 8]  299 	sub	a, #0x4a
+    00000122 20 13            [12]  300 	jr	NZ, 00113$
+    00000124 78               [ 4]  301 	ld	a, b
+    00000125 3D               [ 4]  302 	dec	a
+    00000126 20 0F            [12]  303 	jr	NZ, 00113$
+                         00000128   304 	C$Introduction.c$58$15_0$153	= .
+                                    305 	.globl	C$Introduction.c$58$15_0$153
+                                    306 ;Introduction.c:58: set_bkg_data(0, 77, set11);
+    00000128 11r00r00         [12]  307 	ld	de, #_set11
+    0000012B D5               [16]  308 	push	de
+    0000012C 21 00 4D         [12]  309 	ld	hl, #0x4d00
+    0000012F E5               [16]  310 	push	hl
+    00000130 CDr00r00         [24]  311 	call	_set_bkg_data
+    00000133 E8 04            [16]  312 	add	sp, #4
+    00000135 18 5D            [12]  313 	jr	00147$
+    00000137                        314 00113$:
+                         00000137   315 	C$Introduction.c$59$15_0$154	= .
+                                    316 	.globl	C$Introduction.c$59$15_0$154
+                                    317 ;Introduction.c:59: }else if (frames_counter == 360) {
+    00000137 79               [ 4]  318 	ld	a, c
+    00000138 D6 68            [ 8]  319 	sub	a, #0x68
+    0000013A 20 13            [12]  320 	jr	NZ, 00110$
+    0000013C 78               [ 4]  321 	ld	a, b
+    0000013D 3D               [ 4]  322 	dec	a
+    0000013E 20 0F            [12]  323 	jr	NZ, 00110$
+                         00000140   324 	C$Introduction.c$60$16_0$155	= .
+                                    325 	.globl	C$Introduction.c$60$16_0$155
+                                    326 ;Introduction.c:60: set_bkg_data(0, 77, set12);
+    00000140 11r00r00         [12]  327 	ld	de, #_set12
+    00000143 D5               [16]  328 	push	de
+    00000144 21 00 4D         [12]  329 	ld	hl, #0x4d00
+    00000147 E5               [16]  330 	push	hl
+    00000148 CDr00r00         [24]  331 	call	_set_bkg_data
+    0000014B E8 04            [16]  332 	add	sp, #4
+    0000014D 18 45            [12]  333 	jr	00147$
+    0000014F                        334 00110$:
+                         0000014F   335 	C$Introduction.c$61$16_0$156	= .
+                                    336 	.globl	C$Introduction.c$61$16_0$156
+                                    337 ;Introduction.c:61: }else if (frames_counter == 390) {
+    0000014F 79               [ 4]  338 	ld	a, c
+    00000150 D6 86            [ 8]  339 	sub	a, #0x86
+    00000152 20 13            [12]  340 	jr	NZ, 00107$
+    00000154 78               [ 4]  341 	ld	a, b
+    00000155 3D               [ 4]  342 	dec	a
+    00000156 20 0F            [12]  343 	jr	NZ, 00107$
+                         00000158   344 	C$Introduction.c$62$17_0$157	= .
+                                    345 	.globl	C$Introduction.c$62$17_0$157
+                                    346 ;Introduction.c:62: set_bkg_data(0, 77, set13);
+    00000158 11r00r00         [12]  347 	ld	de, #_set13
+    0000015B D5               [16]  348 	push	de
+    0000015C 21 00 4D         [12]  349 	ld	hl, #0x4d00
+    0000015F E5               [16]  350 	push	hl
+    00000160 CDr00r00         [24]  351 	call	_set_bkg_data
+    00000163 E8 04            [16]  352 	add	sp, #4
+    00000165 18 2D            [12]  353 	jr	00147$
+    00000167                        354 00107$:
+                         00000167   355 	C$Introduction.c$63$17_0$158	= .
+                                    356 	.globl	C$Introduction.c$63$17_0$158
+                                    357 ;Introduction.c:63: }else if (frames_counter == 420) {
+    00000167 79               [ 4]  358 	ld	a, c
+    00000168 D6 A4            [ 8]  359 	sub	a, #0xa4
+    0000016A 20 13            [12]  360 	jr	NZ, 00104$
+    0000016C 78               [ 4]  361 	ld	a, b
+    0000016D 3D               [ 4]  362 	dec	a
+    0000016E 20 0F            [12]  363 	jr	NZ, 00104$
+                         00000170   364 	C$Introduction.c$64$18_0$159	= .
+                                    365 	.globl	C$Introduction.c$64$18_0$159
+                                    366 ;Introduction.c:64: set_bkg_data(0, 77, set14);
+    00000170 11r00r00         [12]  367 	ld	de, #_set14
+    00000173 D5               [16]  368 	push	de
+    00000174 21 00 4D         [12]  369 	ld	hl, #0x4d00
+    00000177 E5               [16]  370 	push	hl
+    00000178 CDr00r00         [24]  371 	call	_set_bkg_data
+    0000017B E8 04            [16]  372 	add	sp, #4
+    0000017D 18 15            [12]  373 	jr	00147$
+    0000017F                        374 00104$:
+                         0000017F   375 	C$Introduction.c$65$18_0$160	= .
+                                    376 	.globl	C$Introduction.c$65$18_0$160
+                                    377 ;Introduction.c:65: }else if (frames_counter == 450) {
+    0000017F 79               [ 4]  378 	ld	a, c
+    00000180 D6 C2            [ 8]  379 	sub	a, #0xc2
+    00000182 20 10            [12]  380 	jr	NZ, 00147$
+    00000184 05               [ 4]  381 	dec	b
+    00000185 20 0D            [12]  382 	jr	NZ, 00147$
+                         00000187   383 	C$Introduction.c$66$19_0$161	= .
+                                    384 	.globl	C$Introduction.c$66$19_0$161
+                                    385 ;Introduction.c:66: set_bkg_data(0, 77, set15);
+    00000187 11r00r00         [12]  386 	ld	de, #_set15
+    0000018A D5               [16]  387 	push	de
+    0000018B 21 00 4D         [12]  388 	ld	hl, #0x4d00
+    0000018E E5               [16]  389 	push	hl
+    0000018F CDr00r00         [24]  390 	call	_set_bkg_data
+    00000192 E8 04            [16]  391 	add	sp, #4
+    00000194                        392 00147$:
+                         00000194   393 	C$Introduction.c$68$3_0$162	= .
+                                    394 	.globl	C$Introduction.c$68$3_0$162
+                                    395 ;Introduction.c:68: if (frames_counter == 479) {
+    00000194 FAr00r00         [16]  396 	ld	a, (_frames_counter)
+    00000197 4F               [ 4]  397 	ld	c, a
+    00000198 21r01r00         [12]  398 	ld	hl, #_frames_counter + 1
+    0000019B 46               [ 8]  399 	ld	b, (hl)
+    0000019C 79               [ 4]  400 	ld	a, c
+    0000019D D6 DF            [ 8]  401 	sub	a, #0xdf
+    0000019F 20 0A            [12]  402 	jr	NZ, 00149$
+    000001A1 05               [ 4]  403 	dec	b
+    000001A2 20 07            [12]  404 	jr	NZ, 00149$
+                         000001A4   405 	C$Introduction.c$69$4_0$163	= .
+                                    406 	.globl	C$Introduction.c$69$4_0$163
+                                    407 ;Introduction.c:69: frames_counter = 0;
+    000001A4 2B               [ 8]  408 	dec	hl
+    000001A5 AF               [ 4]  409 	xor	a, a
+    000001A6 22               [ 8]  410 	ld	(hl+), a
+    000001A7 77               [ 8]  411 	ld	(hl), a
+    000001A8 C3r1Cr00         [16]  412 	jp	00152$
+    000001AB                        413 00149$:
+                         000001AB   414 	C$Introduction.c$71$4_0$164	= .
+                                    415 	.globl	C$Introduction.c$71$4_0$164
+                                    416 ;Introduction.c:71: frames_counter++;
+    000001AB 21r00r00         [12]  417 	ld	hl, #_frames_counter
+    000001AE 34               [12]  418 	inc	(hl)
+    000001AF C2r1Cr00         [16]  419 	jp	NZ, 00152$
+    000001B2 23               [ 8]  420 	inc	hl
+    000001B3 34               [12]  421 	inc	(hl)
+                         000001B4   422 	C$Introduction.c$74$1_0$128	= .
+                                    423 	.globl	C$Introduction.c$74$1_0$128
+                                    424 ;Introduction.c:74: }
+                         000001B4   425 	C$Introduction.c$74$1_0$128	= .
+                                    426 	.globl	C$Introduction.c$74$1_0$128
+                         000001B4   427 	XG$load$0$0	= .
+                                    428 	.globl	XG$load$0$0
+    000001B4 C3r1Cr00         [16]  429 	jp	00152$
+                                    430 	.area _CODE
+                                    431 	.area _INITIALIZER
+                         00000000   432 FIntroduction$__xinit_frames_counter$0_0$0 == .
+    00000000                        433 __xinit__frames_counter:
+    00000000 00 00                  434 	.dw #0x0000
+                                    435 	.area _CABS (ABS)

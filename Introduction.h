@@ -1,0 +1,10 @@
+//
+// Created by andres on 12/10/26.
+//
+
+#ifndef INC_27_GB_PONG_CAIROGAMES_INTRODUCTION_H
+#define INC_27_GB_PONG_CAIROGAMES_INTRODUCTION_H
+
+void load(void);
+
+#endif //INC_27_GB_PONG_CAIROGAMES_INTRODUCTION_H
