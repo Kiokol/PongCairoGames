@@ -6,69 +6,110 @@
 
 #include <stdbool.h>
 #include <gb/gb.h>
-#include "intro.h"
-#include "set00.h"
-#include "set01.h"
-#include "set02.h"
-#include "set03.h"
-#include "set04.h"
-#include "set05.h"
-#include "set06.h"
-#include "set07.h"
-#include "set08.h"
-#include "set09.h"
-#include "set10.h"
-#include "set11.h"
-#include "set12.h"
-#include "set13.h"
-#include "set14.h"
-#include "set15.h"
+#include "mapIntroduction.h"
+#include "setAnimation.h"
 
-static uint16_t frames_counter = 0;
+// Parámetro de velocidad de animación:
+// Número de frames (a ~60 fps en Game Boy) que se muestra cada set de tiles.
+// - Reducir este valor para acelerar la animación (ej. 10, 15).
+// - Aumentar este valor para ralentizar la animación (ej. 45, 60).
+// - Valor original: 30 frames (0.5 segundos por fotograma).
+#define FRAME_DELAY 10
+
+#define TOTAL_SETS TOTAL_ANIMATION_FRAMES
+
+typedef struct {
+    uint8_t start;
+    uint8_t count;
+} TileRange;
+
+// Rangos de tiles comunes identificados en setAnimation.c (18 tiles en total)
+#define NUM_COMMON_RANGES 17
+static const TileRange common_ranges[NUM_COMMON_RANGES] = {
+    {4, 1},
+    {8, 1},
+    {14, 1},
+    {31, 1},
+    {33, 1},
+    {38, 1},
+    {48, 1},
+    {53, 1},
+    {60, 1},
+    {65, 1},
+    {68, 1},
+    {75, 1},
+    {78, 1},
+    {81, 1},
+    {85, 1},
+    {88, 1},
+    {92, 2}
+};
+
+// Rangos de tiles cambiantes en cada frame de setAnimation.c (87 tiles en total)
+#define NUM_CHANGING_RANGES 18
+static const TileRange changing_ranges[NUM_CHANGING_RANGES] = {
+    {0, 4},
+    {5, 3},
+    {9, 5},
+    {15, 16},
+    {32, 1},
+    {34, 4},
+    {39, 9},
+    {49, 4},
+    {54, 6},
+    {61, 4},
+    {66, 2},
+    {69, 6},
+    {76, 2},
+    {79, 2},
+    {82, 3},
+    {86, 2},
+    {89, 3},
+    {94, 11}
+};
+
+static uint8_t current_set = 0;
+static uint8_t timer = 0;
+
+static void load_common_tiles(void) {
+    uint8_t offset_tiles = 0;
+    for (uint8_t i = 0; i < NUM_COMMON_RANGES; i++) {
+        set_bkg_data(common_ranges[i].start, common_ranges[i].count, setCommon + ((uint16_t)offset_tiles << 4));
+        offset_tiles += common_ranges[i].count;
+    }
+}
+
+static void load_set_tiles(uint8_t set_index) {
+    const unsigned char * const set_data = setAnimation[set_index];
+    uint8_t offset_tiles = 0;
+    for (uint8_t i = 0; i < NUM_CHANGING_RANGES; i++) {
+        uint8_t start = changing_ranges[i].start;
+        uint8_t count = changing_ranges[i].count;
+        set_bkg_data(start, count, set_data + ((uint16_t)offset_tiles << 4));
+        offset_tiles += count;
+    }
+}
 
 void load(void) {
-    set_bkg_tiles(0, 0, 20, 18, Intromap);
+    set_bkg_tiles(0, 0, mapIntroductionWidth, mapIntroductionHeight, mapIntroduction);
     DISPLAY_ON;
     SHOW_BKG;
+
+    load_common_tiles();
+    load_set_tiles(0);
+    current_set = 0;
+    timer = 0;
+
     while (true) {
         wait_vbl_done();
-        if (frames_counter == 0) {
-            set_bkg_data(0, 77, set00);
-        }else if (frames_counter == 30) {
-            set_bkg_data(0, 77, set01);
-        }else if (frames_counter == 60) {
-            set_bkg_data(0, 77, set02);
-        }else if (frames_counter == 90) {
-            set_bkg_data(0, 77, set03);
-        }else if (frames_counter == 120) {
-            set_bkg_data(0, 77, set04);
-        }else if (frames_counter == 150) {
-            set_bkg_data(0, 77, set05);
-        }else if (frames_counter == 180) {
-            set_bkg_data(0, 77, set06);
-        }else if (frames_counter == 210) {
-            set_bkg_data(0, 77, set07);
-        }else if (frames_counter == 240) {
-            set_bkg_data(0, 77, set08);
-        }else if (frames_counter == 270) {
-            set_bkg_data(0, 77, set09);
-        }else if (frames_counter == 300) {
-            set_bkg_data(0, 77, set10);
-        }else if (frames_counter == 330) {
-            set_bkg_data(0, 77, set11);
-        }else if (frames_counter == 360) {
-            set_bkg_data(0, 77, set12);
-        }else if (frames_counter == 390) {
-            set_bkg_data(0, 77, set13);
-        }else if (frames_counter == 420) {
-            set_bkg_data(0, 77, set14);
-        }else if (frames_counter == 450) {
-            set_bkg_data(0, 77, set15);
-        }
-        if (frames_counter == 479) {
-            frames_counter = 0;
-        }else {
-            frames_counter++;
+        timer++;
+        if (timer >= FRAME_DELAY) {
+            timer = 0;
+            current_set++;
+            if (current_set >= TOTAL_SETS) {
+                current_set = 0;
+            }
+            load_set_tiles(current_set);
         }
     }
 }

@@ -22,9 +22,12 @@
 ; ram data
 ;--------------------------------------------------------
 	.area _INITIALIZED
-FIntroduction$frames_counter$0_0$0==.
-_frames_counter:
-	.ds 2
+FIntroduction$current_set$0_0$0==.
+_current_set:
+	.ds 1
+FIntroduction$timer$0_0$0==.
+_timer:
+	.ds 1
 ;--------------------------------------------------------
 ; absolute external ram data
 ;--------------------------------------------------------
@@ -45,19 +48,300 @@ _frames_counter:
 ; code
 ;--------------------------------------------------------
 	.area _CODE
+	FIntroduction$load_common_tiles$0$0	= .
+	.globl	FIntroduction$load_common_tiles$0$0
+	C$Introduction.c$74$0_0$129	= .
+	.globl	C$Introduction.c$74$0_0$129
+;Introduction.c:74: static void load_common_tiles(void) {
+;	---------------------------------
+; Function load_common_tiles
+; ---------------------------------
+_load_common_tiles:
+	add	sp, #-3
+	C$Introduction.c$75$2_0$129	= .
+	.globl	C$Introduction.c$75$2_0$129
+;Introduction.c:75: uint8_t offset_tiles = 0;
+	C$Introduction.c$76$3_0$130	= .
+	.globl	C$Introduction.c$76$3_0$130
+;Introduction.c:76: for (uint8_t i = 0; i < NUM_COMMON_RANGES; i++) {
+	ld	bc, #0x0
+00103$:
+	ld	a, b
+	sub	a, #0x11
+	jr	NC, 00105$
+	C$Introduction.c$77$3_0$130	= .
+	.globl	C$Introduction.c$77$3_0$130
+;Introduction.c:77: set_bkg_data(common_ranges[i].start, common_ranges[i].count, setCommon + ((uint16_t)offset_tiles << 4));
+	ld	l, c
+	xor	a, a
+	ld	h, a
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	ld	a, l
+	add	a, #<(_setCommon)
+	ld	e, a
+	ld	a, h
+	adc	a, #>(_setCommon)
+	ldhl	sp,	#0
+	ld	(hl), e
+	inc	hl
+	ld	(hl), a
+	ld	l, b
+	xor	a, a
+	ld	h, a
+	add	hl, hl
+	ld	de, #_common_ranges
+	add	hl, de
+	ld	e, l
+	ld	d, h
+	inc	de
+	ld	a, (de)
+	push	hl
+	ldhl	sp,	#4
+	ld	(hl), a
+	pop	hl
+	ld	a, (hl)
+	push	de
+	push	af
+	ldhl	sp,	#4
+	ld	a, (hl+)
+	ld	h, (hl)
+	ld	l, a
+	pop	af
+	push	hl
+	ldhl	sp,	#6
+	ld	h, (hl)
+	push	hl
+	inc	sp
+	push	af
+	inc	sp
+	call	_set_bkg_data
+	add	sp, #4
+	pop	de
+	C$Introduction.c$78$3_0$130	= .
+	.globl	C$Introduction.c$78$3_0$130
+;Introduction.c:78: offset_tiles += common_ranges[i].count;
+	ld	a, (de)
+	add	a, c
+	ld	c, a
+	C$Introduction.c$76$2_0$129	= .
+	.globl	C$Introduction.c$76$2_0$129
+;Introduction.c:76: for (uint8_t i = 0; i < NUM_COMMON_RANGES; i++) {
+	inc	b
+	jr	00103$
+00105$:
+	C$Introduction.c$80$2_0$129	= .
+	.globl	C$Introduction.c$80$2_0$129
+;Introduction.c:80: }
+	add	sp, #3
+	C$Introduction.c$80$2_0$129	= .
+	.globl	C$Introduction.c$80$2_0$129
+	XFIntroduction$load_common_tiles$0$0	= .
+	.globl	XFIntroduction$load_common_tiles$0$0
+	ret
+FIntroduction$common_ranges$0_0$0 == .
+_common_ranges:
+	.db #0x04	; 4
+	.db #0x01	; 1
+	.db #0x08	; 8
+	.db #0x01	; 1
+	.db #0x0e	; 14
+	.db #0x01	; 1
+	.db #0x1f	; 31
+	.db #0x01	; 1
+	.db #0x21	; 33
+	.db #0x01	; 1
+	.db #0x26	; 38
+	.db #0x01	; 1
+	.db #0x30	; 48	'0'
+	.db #0x01	; 1
+	.db #0x35	; 53	'5'
+	.db #0x01	; 1
+	.db #0x3c	; 60
+	.db #0x01	; 1
+	.db #0x41	; 65	'A'
+	.db #0x01	; 1
+	.db #0x44	; 68	'D'
+	.db #0x01	; 1
+	.db #0x4b	; 75	'K'
+	.db #0x01	; 1
+	.db #0x4e	; 78	'N'
+	.db #0x01	; 1
+	.db #0x51	; 81	'Q'
+	.db #0x01	; 1
+	.db #0x55	; 85	'U'
+	.db #0x01	; 1
+	.db #0x58	; 88	'X'
+	.db #0x01	; 1
+	.db #0x5c	; 92
+	.db #0x02	; 2
+FIntroduction$changing_ranges$0_0$0 == .
+_changing_ranges:
+	.db #0x00	; 0
+	.db #0x04	; 4
+	.db #0x05	; 5
+	.db #0x03	; 3
+	.db #0x09	; 9
+	.db #0x05	; 5
+	.db #0x0f	; 15
+	.db #0x10	; 16
+	.db #0x20	; 32
+	.db #0x01	; 1
+	.db #0x22	; 34
+	.db #0x04	; 4
+	.db #0x27	; 39
+	.db #0x09	; 9
+	.db #0x31	; 49	'1'
+	.db #0x04	; 4
+	.db #0x36	; 54	'6'
+	.db #0x06	; 6
+	.db #0x3d	; 61
+	.db #0x04	; 4
+	.db #0x42	; 66	'B'
+	.db #0x02	; 2
+	.db #0x45	; 69	'E'
+	.db #0x06	; 6
+	.db #0x4c	; 76	'L'
+	.db #0x02	; 2
+	.db #0x4f	; 79	'O'
+	.db #0x02	; 2
+	.db #0x52	; 82	'R'
+	.db #0x03	; 3
+	.db #0x56	; 86	'V'
+	.db #0x02	; 2
+	.db #0x59	; 89	'Y'
+	.db #0x03	; 3
+	.db #0x5e	; 94
+	.db #0x0b	; 11
+	FIntroduction$load_set_tiles$0$0	= .
+	.globl	FIntroduction$load_set_tiles$0$0
+	C$Introduction.c$82$2_0$133	= .
+	.globl	C$Introduction.c$82$2_0$133
+;Introduction.c:82: static void load_set_tiles(uint8_t set_index) {
+;	---------------------------------
+; Function load_set_tiles
+; ---------------------------------
+_load_set_tiles:
+	dec	sp
+	dec	sp
+	ld	c, a
+	C$Introduction.c$83$1_0$132	= .
+	.globl	C$Introduction.c$83$1_0$132
+;Introduction.c:83: const unsigned char * const set_data = setAnimation[set_index];
+	ld	b, #0x00
+	ld	l, c
+	ld	h, b
+	add	hl, hl
+	add	hl, hl
+	add	hl, bc
+	add	hl, hl
+	add	hl, hl
+	add	hl, bc
+	add	hl, hl
+	add	hl, bc
+	add	hl, hl
+	add	hl, bc
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	ld	de, #_setAnimation
+	add	hl, de
+	ld	c, l
+	ld	b, h
+	C$Introduction.c$84$1_0$132	= .
+	.globl	C$Introduction.c$84$1_0$132
+;Introduction.c:84: uint8_t offset_tiles = 0;
+	C$Introduction.c$85$3_0$134	= .
+	.globl	C$Introduction.c$85$3_0$134
+;Introduction.c:85: for (uint8_t i = 0; i < NUM_CHANGING_RANGES; i++) {
+	ld	de, #0x0
+00103$:
+	ld	a, d
+	sub	a, #0x12
+	jr	NC, 00105$
+	C$Introduction.c$86$3_0$134	= .
+	.globl	C$Introduction.c$86$3_0$134
+;Introduction.c:86: uint8_t start = changing_ranges[i].start;
+	ld	l, d
+	xor	a, a
+	ld	h, a
+	add	hl, hl
+	push	de
+	ld	de, #_changing_ranges
+	add	hl, de
+	pop	de
+	ld	a, (hl)
+	push	hl
+	ldhl	sp,	#2
+	ld	(hl), a
+	pop	hl
+	C$Introduction.c$87$3_0$134	= .
+	.globl	C$Introduction.c$87$3_0$134
+;Introduction.c:87: uint8_t count = changing_ranges[i].count;
+	inc	hl
+	ld	a, (hl)
+	ldhl	sp,	#1
+	ld	(hl), a
+	C$Introduction.c$88$3_0$134	= .
+	.globl	C$Introduction.c$88$3_0$134
+;Introduction.c:88: set_bkg_data(start, count, set_data + ((uint16_t)offset_tiles << 4));
+	ld	l, e
+	xor	a, a
+	ld	h, a
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, bc
+	push	de
+	push	hl
+	ldhl	sp,	#5
+	ld	a, (hl-)
+	ld	d, a
+	ld	e, (hl)
+	push	de
+	call	_set_bkg_data
+	add	sp, #4
+	pop	de
+	C$Introduction.c$89$3_0$134	= .
+	.globl	C$Introduction.c$89$3_0$134
+;Introduction.c:89: offset_tiles += count;
+	ldhl	sp,	#1
+	ld	a, (hl)
+	add	a, e
+	ld	e, a
+	C$Introduction.c$85$2_0$133	= .
+	.globl	C$Introduction.c$85$2_0$133
+;Introduction.c:85: for (uint8_t i = 0; i < NUM_CHANGING_RANGES; i++) {
+	inc	d
+	jr	00103$
+00105$:
+	C$Introduction.c$91$2_0$133	= .
+	.globl	C$Introduction.c$91$2_0$133
+;Introduction.c:91: }
+	inc	sp
+	inc	sp
+	C$Introduction.c$91$2_0$133	= .
+	.globl	C$Introduction.c$91$2_0$133
+	XFIntroduction$load_set_tiles$0$0	= .
+	.globl	XFIntroduction$load_set_tiles$0$0
+	ret
 	G$load$0$0	= .
 	.globl	G$load$0$0
-	C$Introduction.c$29$0_0$128	= .
-	.globl	C$Introduction.c$29$0_0$128
-;Introduction.c:29: void load(void) {
+	C$Introduction.c$93$2_0$136	= .
+	.globl	C$Introduction.c$93$2_0$136
+;Introduction.c:93: void load(void) {
 ;	---------------------------------
 ; Function load
 ; ---------------------------------
 _load::
-	C$Introduction.c$30$1_0$128	= .
-	.globl	C$Introduction.c$30$1_0$128
-;Introduction.c:30: set_bkg_tiles(0, 0, 20, 18, Intromap);
-	ld	de, #_Intromap
+	C$Introduction.c$94$1_0$136	= .
+	.globl	C$Introduction.c$94$1_0$136
+;Introduction.c:94: set_bkg_tiles(0, 0, mapIntroductionWidth, mapIntroductionHeight, mapIntroduction);
+	ld	de, #_mapIntroduction
 	push	de
 	ld	hl, #0x1214
 	push	hl
@@ -66,370 +350,94 @@ _load::
 	push	af
 	call	_set_bkg_tiles
 	add	sp, #6
-	C$Introduction.c$31$1_0$128	= .
-	.globl	C$Introduction.c$31$1_0$128
-;Introduction.c:31: DISPLAY_ON;
+	C$Introduction.c$95$1_0$136	= .
+	.globl	C$Introduction.c$95$1_0$136
+;Introduction.c:95: DISPLAY_ON;
 	ldh	a, (_LCDC_REG + 0)
 	or	a, #0x80
 	ldh	(_LCDC_REG + 0), a
-	C$Introduction.c$32$1_0$128	= .
-	.globl	C$Introduction.c$32$1_0$128
-;Introduction.c:32: SHOW_BKG;
+	C$Introduction.c$96$1_0$136	= .
+	.globl	C$Introduction.c$96$1_0$136
+;Introduction.c:96: SHOW_BKG;
 	ldh	a, (_LCDC_REG + 0)
 	or	a, #0x01
 	ldh	(_LCDC_REG + 0), a
-	C$Introduction.c$33$1_0$128	= .
-	.globl	C$Introduction.c$33$1_0$128
-;Introduction.c:33: while (true) {
-00152$:
-	C$Introduction.c$34$2_0$129	= .
-	.globl	C$Introduction.c$34$2_0$129
-;Introduction.c:34: wait_vbl_done();
-	call	_wait_vbl_done
-	C$Introduction.c$35$3_0$130	= .
-	.globl	C$Introduction.c$35$3_0$130
-;Introduction.c:35: if (frames_counter == 0) {
-	ld	hl, #_frames_counter + 1
-	ld	a, (hl-)
-	or	a, (hl)
-	jr	NZ, 00146$
-	C$Introduction.c$36$4_0$131	= .
-	.globl	C$Introduction.c$36$4_0$131
-;Introduction.c:36: set_bkg_data(0, 77, set00);
-	ld	de, #_set00
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00146$:
-	C$Introduction.c$37$4_0$132	= .
-	.globl	C$Introduction.c$37$4_0$132
-;Introduction.c:37: }else if (frames_counter == 30) {
-	ld	a, (_frames_counter)
-	ld	c, a
-	ld	hl, #_frames_counter + 1
-	ld	b, (hl)
-	ld	a, c
-	sub	a, #0x1e
-	or	a, b
-	jr	NZ, 00143$
-	C$Introduction.c$38$5_0$133	= .
-	.globl	C$Introduction.c$38$5_0$133
-;Introduction.c:38: set_bkg_data(0, 77, set01);
-	ld	de, #_set01
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00143$:
-	C$Introduction.c$39$5_0$134	= .
-	.globl	C$Introduction.c$39$5_0$134
-;Introduction.c:39: }else if (frames_counter == 60) {
-	ld	a, c
-	sub	a, #0x3c
-	or	a, b
-	jr	NZ, 00140$
-	C$Introduction.c$40$6_0$135	= .
-	.globl	C$Introduction.c$40$6_0$135
-;Introduction.c:40: set_bkg_data(0, 77, set02);
-	ld	de, #_set02
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00140$:
-	C$Introduction.c$41$6_0$136	= .
-	.globl	C$Introduction.c$41$6_0$136
-;Introduction.c:41: }else if (frames_counter == 90) {
-	ld	a, c
-	sub	a, #0x5a
-	or	a, b
-	jr	NZ, 00137$
-	C$Introduction.c$42$7_0$137	= .
-	.globl	C$Introduction.c$42$7_0$137
-;Introduction.c:42: set_bkg_data(0, 77, set03);
-	ld	de, #_set03
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00137$:
-	C$Introduction.c$43$7_0$138	= .
-	.globl	C$Introduction.c$43$7_0$138
-;Introduction.c:43: }else if (frames_counter == 120) {
-	ld	a, c
-	sub	a, #0x78
-	or	a, b
-	jr	NZ, 00134$
-	C$Introduction.c$44$8_0$139	= .
-	.globl	C$Introduction.c$44$8_0$139
-;Introduction.c:44: set_bkg_data(0, 77, set04);
-	ld	bc, #_set04
-	push	bc
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00134$:
-	C$Introduction.c$45$8_0$140	= .
-	.globl	C$Introduction.c$45$8_0$140
-;Introduction.c:45: }else if (frames_counter == 150) {
-	ld	a, c
-	sub	a, #0x96
-	or	a, b
-	jr	NZ, 00131$
-	C$Introduction.c$46$9_0$141	= .
-	.globl	C$Introduction.c$46$9_0$141
-;Introduction.c:46: set_bkg_data(0, 77, set05);
-	ld	de, #_set05
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00131$:
-	C$Introduction.c$47$9_0$142	= .
-	.globl	C$Introduction.c$47$9_0$142
-;Introduction.c:47: }else if (frames_counter == 180) {
-	ld	a, c
-	sub	a, #0xb4
-	or	a, b
-	jr	NZ, 00128$
-	C$Introduction.c$48$10_0$143	= .
-	.globl	C$Introduction.c$48$10_0$143
-;Introduction.c:48: set_bkg_data(0, 77, set06);
-	ld	de, #_set06
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00128$:
-	C$Introduction.c$49$10_0$144	= .
-	.globl	C$Introduction.c$49$10_0$144
-;Introduction.c:49: }else if (frames_counter == 210) {
-	ld	a, c
-	sub	a, #0xd2
-	or	a, b
-	jr	NZ, 00125$
-	C$Introduction.c$50$11_0$145	= .
-	.globl	C$Introduction.c$50$11_0$145
-;Introduction.c:50: set_bkg_data(0, 77, set07);
-	ld	de, #_set07
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00125$:
-	C$Introduction.c$51$11_0$146	= .
-	.globl	C$Introduction.c$51$11_0$146
-;Introduction.c:51: }else if (frames_counter == 240) {
-	ld	a, c
-	sub	a, #0xf0
-	or	a, b
-	jr	NZ, 00122$
-	C$Introduction.c$52$12_0$147	= .
-	.globl	C$Introduction.c$52$12_0$147
-;Introduction.c:52: set_bkg_data(0, 77, set08);
-	ld	de, #_set08
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00122$:
-	C$Introduction.c$53$12_0$148	= .
-	.globl	C$Introduction.c$53$12_0$148
-;Introduction.c:53: }else if (frames_counter == 270) {
-	ld	a, c
-	sub	a, #0x0e
-	jr	NZ, 00119$
-	ld	a, b
-	dec	a
-	jr	NZ, 00119$
-	C$Introduction.c$54$13_0$149	= .
-	.globl	C$Introduction.c$54$13_0$149
-;Introduction.c:54: set_bkg_data(0, 77, set09);
-	ld	de, #_set09
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jp	00147$
-00119$:
-	C$Introduction.c$55$13_0$150	= .
-	.globl	C$Introduction.c$55$13_0$150
-;Introduction.c:55: }else if (frames_counter == 300) {
-	ld	a, c
-	sub	a, #0x2c
-	jr	NZ, 00116$
-	ld	a, b
-	dec	a
-	jr	NZ, 00116$
-	C$Introduction.c$56$14_0$151	= .
-	.globl	C$Introduction.c$56$14_0$151
-;Introduction.c:56: set_bkg_data(0, 77, set10);
-	ld	de, #_set10
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jr	00147$
-00116$:
-	C$Introduction.c$57$14_0$152	= .
-	.globl	C$Introduction.c$57$14_0$152
-;Introduction.c:57: }else if (frames_counter == 330) {
-	ld	a, c
-	sub	a, #0x4a
-	jr	NZ, 00113$
-	ld	a, b
-	dec	a
-	jr	NZ, 00113$
-	C$Introduction.c$58$15_0$153	= .
-	.globl	C$Introduction.c$58$15_0$153
-;Introduction.c:58: set_bkg_data(0, 77, set11);
-	ld	de, #_set11
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jr	00147$
-00113$:
-	C$Introduction.c$59$15_0$154	= .
-	.globl	C$Introduction.c$59$15_0$154
-;Introduction.c:59: }else if (frames_counter == 360) {
-	ld	a, c
-	sub	a, #0x68
-	jr	NZ, 00110$
-	ld	a, b
-	dec	a
-	jr	NZ, 00110$
-	C$Introduction.c$60$16_0$155	= .
-	.globl	C$Introduction.c$60$16_0$155
-;Introduction.c:60: set_bkg_data(0, 77, set12);
-	ld	de, #_set12
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jr	00147$
-00110$:
-	C$Introduction.c$61$16_0$156	= .
-	.globl	C$Introduction.c$61$16_0$156
-;Introduction.c:61: }else if (frames_counter == 390) {
-	ld	a, c
-	sub	a, #0x86
-	jr	NZ, 00107$
-	ld	a, b
-	dec	a
-	jr	NZ, 00107$
-	C$Introduction.c$62$17_0$157	= .
-	.globl	C$Introduction.c$62$17_0$157
-;Introduction.c:62: set_bkg_data(0, 77, set13);
-	ld	de, #_set13
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jr	00147$
-00107$:
-	C$Introduction.c$63$17_0$158	= .
-	.globl	C$Introduction.c$63$17_0$158
-;Introduction.c:63: }else if (frames_counter == 420) {
-	ld	a, c
-	sub	a, #0xa4
-	jr	NZ, 00104$
-	ld	a, b
-	dec	a
-	jr	NZ, 00104$
-	C$Introduction.c$64$18_0$159	= .
-	.globl	C$Introduction.c$64$18_0$159
-;Introduction.c:64: set_bkg_data(0, 77, set14);
-	ld	de, #_set14
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-	jr	00147$
-00104$:
-	C$Introduction.c$65$18_0$160	= .
-	.globl	C$Introduction.c$65$18_0$160
-;Introduction.c:65: }else if (frames_counter == 450) {
-	ld	a, c
-	sub	a, #0xc2
-	jr	NZ, 00147$
-	dec	b
-	jr	NZ, 00147$
-	C$Introduction.c$66$19_0$161	= .
-	.globl	C$Introduction.c$66$19_0$161
-;Introduction.c:66: set_bkg_data(0, 77, set15);
-	ld	de, #_set15
-	push	de
-	ld	hl, #0x4d00
-	push	hl
-	call	_set_bkg_data
-	add	sp, #4
-00147$:
-	C$Introduction.c$68$3_0$162	= .
-	.globl	C$Introduction.c$68$3_0$162
-;Introduction.c:68: if (frames_counter == 479) {
-	ld	a, (_frames_counter)
-	ld	c, a
-	ld	hl, #_frames_counter + 1
-	ld	b, (hl)
-	ld	a, c
-	sub	a, #0xdf
-	jr	NZ, 00149$
-	dec	b
-	jr	NZ, 00149$
-	C$Introduction.c$69$4_0$163	= .
-	.globl	C$Introduction.c$69$4_0$163
-;Introduction.c:69: frames_counter = 0;
-	dec	hl
+	C$Introduction.c$98$1_0$136	= .
+	.globl	C$Introduction.c$98$1_0$136
+;Introduction.c:98: load_common_tiles();
+	call	_load_common_tiles
+	C$Introduction.c$99$1_0$136	= .
+	.globl	C$Introduction.c$99$1_0$136
+;Introduction.c:99: load_set_tiles(0);
 	xor	a, a
-	ld	(hl+), a
-	ld	(hl), a
-	jp	00152$
-00149$:
-	C$Introduction.c$71$4_0$164	= .
-	.globl	C$Introduction.c$71$4_0$164
-;Introduction.c:71: frames_counter++;
-	ld	hl, #_frames_counter
+	call	_load_set_tiles
+	C$Introduction.c$100$1_0$136	= .
+	.globl	C$Introduction.c$100$1_0$136
+;Introduction.c:100: current_set = 0;
+	C$Introduction.c$101$1_0$136	= .
+	.globl	C$Introduction.c$101$1_0$136
+;Introduction.c:101: timer = 0;
+	xor	a, a
+	ld	(#_current_set), a
+	ld	(#_timer),a
+	C$Introduction.c$103$1_0$136	= .
+	.globl	C$Introduction.c$103$1_0$136
+;Introduction.c:103: while (true) {
+00106$:
+	C$Introduction.c$104$2_0$137	= .
+	.globl	C$Introduction.c$104$2_0$137
+;Introduction.c:104: wait_vbl_done();
+	call	_wait_vbl_done
+	C$Introduction.c$105$2_0$137	= .
+	.globl	C$Introduction.c$105$2_0$137
+;Introduction.c:105: timer++;
+	ld	hl, #_timer
 	inc	(hl)
-	jp	NZ, 00152$
-	inc	hl
+	C$Introduction.c$106$3_0$138	= .
+	.globl	C$Introduction.c$106$3_0$138
+;Introduction.c:106: if (timer >= FRAME_DELAY) {
+	ld	a, (hl)
+	sub	a, #0x0a
+	jr	C, 00106$
+	C$Introduction.c$107$4_0$139	= .
+	.globl	C$Introduction.c$107$4_0$139
+;Introduction.c:107: timer = 0;
+	ld	(hl), #0x00
+	C$Introduction.c$108$4_0$139	= .
+	.globl	C$Introduction.c$108$4_0$139
+;Introduction.c:108: current_set++;
+	ld	hl, #_current_set
 	inc	(hl)
-	C$Introduction.c$74$1_0$128	= .
-	.globl	C$Introduction.c$74$1_0$128
-;Introduction.c:74: }
-	C$Introduction.c$74$1_0$128	= .
-	.globl	C$Introduction.c$74$1_0$128
+	C$Introduction.c$109$5_0$140	= .
+	.globl	C$Introduction.c$109$5_0$140
+;Introduction.c:109: if (current_set >= TOTAL_SETS) {
+	ld	a, (hl)
+	sub	a, #0x10
+	jr	C, 00102$
+	C$Introduction.c$110$6_0$141	= .
+	.globl	C$Introduction.c$110$6_0$141
+;Introduction.c:110: current_set = 0;
+	ld	(hl), #0x00
+00102$:
+	C$Introduction.c$112$4_0$139	= .
+	.globl	C$Introduction.c$112$4_0$139
+;Introduction.c:112: load_set_tiles(current_set);
+	ld	a, (_current_set)
+	call	_load_set_tiles
+	C$Introduction.c$115$1_0$136	= .
+	.globl	C$Introduction.c$115$1_0$136
+;Introduction.c:115: }
+	C$Introduction.c$115$1_0$136	= .
+	.globl	C$Introduction.c$115$1_0$136
 	XG$load$0$0	= .
 	.globl	XG$load$0$0
-	jp	00152$
+	jr	00106$
 	.area _CODE
 	.area _INITIALIZER
-FIntroduction$__xinit_frames_counter$0_0$0 == .
-__xinit__frames_counter:
-	.dw #0x0000
+FIntroduction$__xinit_current_set$0_0$0 == .
+__xinit__current_set:
+	.db #0x00	; 0
+FIntroduction$__xinit_timer$0_0$0 == .
+__xinit__timer:
+	.db #0x00	; 0
 	.area _CABS (ABS)

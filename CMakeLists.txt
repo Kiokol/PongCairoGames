@@ -7,6 +7,9 @@ find_program(SDCC_EXECUTABLE NAMES sdcc PATHS "${GBDK_ROOT}/bin" REQUIRED)
 
 SET(SOURCE_FILES
         main.c
+        Introduction.c
+        mapIntroduction.c
+        setAnimation.c
 )
 
 add_executable(${PROJECT_NAME} ${SOURCE_FILES})
